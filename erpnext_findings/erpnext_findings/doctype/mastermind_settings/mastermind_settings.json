@@ -1,24 +1,20 @@
 {
  "actions": [],
  "creation": "2026-11-24 00:00:00",
- "description": "Slack connection and people for the Master Mind findings automation. Shopify and Extensiv credentials are NOT stored here; the existing integration apps are used.",
+ "description": "Slack connection used to pull messages from the Master Mind channel into Mastermind Slack Message.",
  "doctype": "DocType",
  "engine": "InnoDB",
  "field_order": [
   "slack_section",
   "slack_bot_token",
   "slack_channel_id",
+  "message_filter",
   "enable_slack_polling",
   "column_break_slack",
   "last_processed_timestamp",
   "last_poll_at",
   "last_poll_status",
-  "last_poll_error",
-  "people_section",
-  "jaden_slack_id",
-  "ian_slack_id",
-  "column_break_people",
-  "post_unconfirmed_causes"
+  "last_poll_error"
  ],
  "fields": [
   {
@@ -41,6 +37,13 @@
    "in_list_view": 1,
    "label": "Master Mind Channel ID",
    "reqd": 1
+  },
+  {
+   "fieldname": "message_filter",
+   "fieldtype": "Data",
+   "label": "Only Store Messages Containing",
+   "default": "Shipping autoreply",
+   "description": "Only messages containing this text (case-insensitive) are stored. Separate several with commas, e.g. Shipping autoreply, Tracking change. Leave empty to store every message."
   },
   {
    "default": "1",
@@ -75,34 +78,6 @@
    "fieldtype": "Small Text",
    "label": "Last Poll Error",
    "read_only": 1
-  },
-  {
-   "fieldname": "people_section",
-   "fieldtype": "Section Break",
-   "label": "People"
-  },
-  {
-   "description": "Replies are written on behalf of Jaden.",
-   "fieldname": "jaden_slack_id",
-   "fieldtype": "Data",
-   "label": "Jaden Slack User ID"
-  },
-  {
-   "description": "Tagged in 'ERP/sync issues - Explanation'.",
-   "fieldname": "ian_slack_id",
-   "fieldtype": "Data",
-   "label": "Ian Slack User ID"
-  },
-  {
-   "fieldname": "column_break_people",
-   "fieldtype": "Column Break"
-  },
-  {
-   "default": "0",
-   "description": "Off = a finding whose cause is not confirmed can never be approved for posting.",
-   "fieldname": "post_unconfirmed_causes",
-   "fieldtype": "Check",
-   "label": "Allow Posting Unconfirmed Causes"
   }
  ],
  "index_web_pages_for_search": 1,

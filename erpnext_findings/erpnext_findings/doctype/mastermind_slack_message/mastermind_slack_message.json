@@ -14,11 +14,9 @@
   "message_datetime",
   "message_section",
   "message_text",
-  "parsing_section",
-  "parsing_status",
-  "findings_count",
-  "column_break_parse",
-  "parser_error"
+  "processing_section",
+  "processing_status",
+  "processing_note"
  ],
  "fields": [
   {
@@ -81,40 +79,28 @@
    "fieldtype": "Long Text",
    "label": "Message Text",
    "reqd": 1,
-   "read_only": 1
+   "read_only_depends_on": "eval:!doc.__islocal"
   },
   {
-   "fieldname": "parsing_section",
+   "fieldname": "processing_section",
    "fieldtype": "Section Break",
-   "label": "Parsing"
+   "label": "Processing"
   },
   {
-   "fieldname": "parsing_status",
+   "fieldname": "processing_status",
    "fieldtype": "Select",
-   "label": "Parsing Status",
-   "options": "Pending\nParsed\nNo Findings\nFailed",
+   "label": "Processing Status",
+   "options": "Pending\nProcessed\nIgnored\nFailed",
    "default": "Pending",
+   "reqd": 1,
    "in_list_view": 1,
    "in_standard_filter": 1,
-   "reqd": 1
+   "description": "Set by whatever consumes the message (the Frappe Flow agent). The poller only ever creates Pending rows."
   },
   {
-   "fieldname": "findings_count",
-   "fieldtype": "Int",
-   "label": "Findings Created",
-   "read_only": 1,
-   "default": "0"
-  },
-  {
-   "fieldname": "column_break_parse",
-   "fieldtype": "Column Break"
-  },
-  {
-   "fieldname": "parser_error",
+   "fieldname": "processing_note",
    "fieldtype": "Small Text",
-   "label": "Parser Error",
-   "read_only": 1,
-   "depends_on": "eval:doc.parsing_status=='Failed'"
+   "label": "Processing Note"
   }
  ],
  "index_web_pages_for_search": 1,
@@ -130,16 +116,12 @@
    "read": 1,
    "write": 1,
    "create": 1,
+   "delete": 1,
    "report": 1,
    "export": 1,
    "email": 1,
    "print": 1,
-   "share": 1,
-   "delete": 1
-  },
-  {
-   "role": "Findings Approver",
-   "read": 1
+   "share": 1
   }
  ],
  "sort_field": "modified",
@@ -148,5 +130,6 @@
  "track_changes": 1,
  "autoname": "naming_series:",
  "naming_rule": "By \"Naming Series\" field",
- "search_fields": "slack_message_ts,parsing_status"
+ "search_fields": "slack_message_ts,processing_status",
+ "description": "Raw messages read from the Master Mind Slack channel. One row per Slack message."
 }

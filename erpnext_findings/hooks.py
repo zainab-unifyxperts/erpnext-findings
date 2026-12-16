@@ -1,5 +1,5 @@
 app_name = "erpnext_findings"
-app_title = "Erpnext Findings"
+app_title = "ERPNext Mastermind"
 app_publisher = "zainab"
 app_description = "ERPNext Automation Findings"
 app_email = "zainab@unifyxperts.com"
@@ -277,3 +277,12 @@ app_license = "mit"
 # List of apps whose translatable strings should be excluded from this app's translations.
 # ignore_translatable_strings_from = []
 
+
+# Pull new messages from the Master Mind Slack channel every 5 minutes.
+scheduler_events = {
+	"cron": {
+		"*/5 * * * *": [
+			"erpnext_findings.mastermind.jobs.poll_slack",
+		],
+	},
+}
