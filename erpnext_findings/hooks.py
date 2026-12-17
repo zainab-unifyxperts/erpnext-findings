@@ -1,8 +1,8 @@
 app_name = "erpnext_findings"
 app_title = "ERPNext Mastermind"
-app_publisher = "zainab"
+app_publisher = "Unifyxperts"
 app_description = "ERPNext Automation Findings"
-app_email = "zainab@unifyxperts.com"
+app_email = "support@unifyxperts.com"
 app_license = "mit"
 
 # Apps
