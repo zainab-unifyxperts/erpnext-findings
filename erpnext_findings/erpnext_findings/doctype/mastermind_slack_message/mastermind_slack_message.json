@@ -16,7 +16,8 @@
   "message_text",
   "processing_section",
   "processing_status",
-  "processing_note"
+  "processing_note",
+  "draft_reply"
  ],
  "fields": [
   {
@@ -90,17 +91,23 @@
    "fieldname": "processing_status",
    "fieldtype": "Select",
    "label": "Processing Status",
-   "options": "Pending\nProcessed\nIgnored\nFailed",
+   "options": "Pending\nDrafted\nProcessed\nIgnored\nFailed",
    "default": "Pending",
    "reqd": 1,
    "in_list_view": 1,
    "in_standard_filter": 1,
-   "description": "Set by whatever consumes the message (the Frappe Flow agent). The poller only ever creates Pending rows."
+   "description": "Pending = just polled. Drafted = the agent wrote draft_reply. Processed = a person posted it in Slack. Ignored / Failed set by the agent."
   },
   {
    "fieldname": "processing_note",
    "fieldtype": "Small Text",
    "label": "Processing Note"
+  },
+  {
+   "fieldname": "draft_reply",
+   "fieldtype": "Long Text",
+   "label": "Draft Slack Reply",
+   "description": "Written by the Frappe Flow agent. Edit if needed, then post it in the Master Mind thread."
   }
  ],
  "index_web_pages_for_search": 1,
