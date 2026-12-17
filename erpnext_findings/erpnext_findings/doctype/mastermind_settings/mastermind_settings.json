@@ -1,0 +1,108 @@
+{
+ "actions": [],
+ "creation": "2026-11-24 00:00:00",
+ "description": "Slack connection used to pull messages from the Master Mind channel into Mastermind Slack Message.",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "slack_section",
+  "slack_bot_token",
+  "slack_channel_id",
+  "message_filter",
+  "enable_slack_polling",
+  "column_break_slack",
+  "last_processed_timestamp",
+  "last_poll_at",
+  "last_poll_status",
+  "last_poll_error"
+ ],
+ "fields": [
+  {
+   "fieldname": "slack_section",
+   "fieldtype": "Section Break",
+   "label": "Slack"
+  },
+  {
+   "description": "Bot User OAuth Token (xoxb-...) of the ERPNext Findings Slack app.",
+   "fieldname": "slack_bot_token",
+   "fieldtype": "Password",
+   "in_list_view": 1,
+   "label": "Slack Bot Token",
+   "reqd": 1
+  },
+  {
+   "description": "Channel where Master Mind posts and where approved replies are posted.",
+   "fieldname": "slack_channel_id",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Master Mind Channel ID",
+   "reqd": 1
+  },
+  {
+   "fieldname": "message_filter",
+   "fieldtype": "Data",
+   "label": "Only Store Messages Containing",
+   "default": "Shipping autoreply",
+   "description": "Only messages containing this text (case-insensitive) are stored. Separate several with commas, e.g. Shipping autoreply, Tracking change. Leave empty to store every message."
+  },
+  {
+   "default": "1",
+   "fieldname": "enable_slack_polling",
+   "fieldtype": "Check",
+   "label": "Enable Slack Polling"
+  },
+  {
+   "fieldname": "column_break_slack",
+   "fieldtype": "Column Break"
+  },
+  {
+   "description": "Newest Slack message ts already ingested. Managed by the poller.",
+   "fieldname": "last_processed_timestamp",
+   "fieldtype": "Data",
+   "label": "Last Processed Slack TS"
+  },
+  {
+   "fieldname": "last_poll_at",
+   "fieldtype": "Datetime",
+   "label": "Last Poll At"
+  },
+  {
+   "fieldname": "last_poll_status",
+   "fieldtype": "Select",
+   "label": "Last Poll Status",
+   "options": "\nSuccess\nFailed",
+   "read_only": 1
+  },
+  {
+   "fieldname": "last_poll_error",
+   "fieldtype": "Small Text",
+   "label": "Last Poll Error",
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "issingle": 1,
+ "links": [],
+ "modified": "2026-11-24 15:49:10.185630",
+ "modified_by": "Administrator",
+ "module": "Erpnext Findings",
+ "name": "Mastermind Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "print": 1,
+   "read": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}
